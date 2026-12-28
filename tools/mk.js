@@ -8,6 +8,8 @@ const defs=[
  {name:'Figure-eight',desc:'Four crossings, and it equals its own mirror image.',n:3,t:[1,-2,1,-2],steps:9,tn:3},
  {name:'Cinquefoil',desc:'Five twists hiding in a mess.',n:3,t:[1,1,1,1,1],steps:12,tn:2},
  {name:'Big unknot',desc:'Twenty-odd crossings, one tidy loop.',n:4,t:[],steps:16,tn:1},
+{name:'Borromean rings',desc:'Three rings, no two linked, yet all three are. Six crossings is the least.',n:3,t:[1,-2,1,-2,1,-2],steps:12,tn:3},
+ {name:'Grand finale',desc:'Five strands of nonsense. Underneath: a single loop.',n:5,t:[],steps:24,tn:1},
 ];
 const out=[];
 for(const d of defs){
