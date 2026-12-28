@@ -94,8 +94,9 @@ function hint(){
  render()}
 function stat(){
  const j=P.fmtJones(P.jones(st));const comps=P.components(st);const w=P.writhe(st);
+ let re=0,im=0;for(const[k,c]of P.jones(st)){const m=((k%4)+4)%4;if(m===0)re+=c;else if(m===1)im+=c;else if(m===2)re-=c;else im-=c}const det=Math.round(Math.hypot(re,im));
  const kind=st.w.length===0&&st.n===1?'unknot':comps===1?'knot':comps+'-component link';
- return `<div class="stats"><span>strands <b>${st.n}</b></span><span>crossings <b>${st.w.length}</b></span><span>writhe <b>${w}</b></span><span>closure: <b>${kind}</b></span>${goal?`<span>moves <b>${moves}</b> · par ${par}</span>`:`<span>moves <b>${moves}</b></span>`}</div><div>Jones polynomial <span class="jones">V(t) = ${ht(j)}</span></div>`}
+ return `<div class="stats"><span>strands <b>${st.n}</b></span><span>crossings <b>${st.w.length}</b></span><span>writhe <b>${w}</b></span><span>determinant <b>${det}</b></span><span>closure: <b>${kind}</b></span>${goal?`<span>moves <b>${moves}</b> · par ${par}</span>`:`<span>moves <b>${moves}</b></span>`}</div><div>Jones polynomial <span class="jones">V(t) = ${ht(j)}</span></div>`}
 function board(){
  const acts=actions(),L=st.w.length;
  const btn=(id,label,on,cls='')=>`<button class="btn ${cls}" data-a="${id}" ${on?'':'disabled'}>${label}</button>`;
