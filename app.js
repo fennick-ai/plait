@@ -136,13 +136,13 @@ function puzzleView(){
 const PRESETS=[['Trefoil',2,[1,1,1]],['Figure-eight',3,[1,-2,1,-2]],['Hopf link',2,[1,1]],['Borromean rings',3,[1,-2,1,-2,1,-2]],['Cinquefoil',2,[1,1,1,1,1]],['T(3,4)',3,[1,2,1,2,1,2,1,2]],['Square knot',2,[1,1,1,-1,-1,-1].map((x,i)=>x)],['Unknot',2,[1]]];
 let sbInput='1 1 1',sbN=2;
 function sandboxView(){
- let h=`<div class="panel"><b>Sandbox.</b> Type a braid word: numbers for generators, negative for inverses, e.g. <code>1 -2 1 -2</code>. Strands are inferred, or set below. All the moves work; there is no goal, so just explore.<div class="bar"><input type="text" id="wi" value="${sbInput}"> <button class="btn pri" data-a="load">Load</button></div><div class="bar">`+PRESETS.map((p,i)=>`<button class="btn" data-p="${i}">${p[0]}</button>`).join('')+'</div></div>';
+ let h=`<div class="panel"><b>Sandbox.</b> The address bar holds your braid, so you can share it. Type a braid word: numbers for generators, negative for inverses, e.g. <code>1 -2 1 -2</code>. Strands are inferred, or set below. All the moves work; there is no goal, so just explore.<div class="bar"><input type="text" id="wi" value="${sbInput}"> <button class="btn pri" data-a="load">Load</button></div><div class="bar">`+PRESETS.map((p,i)=>`<button class="btn" data-p="${i}">${p[0]}</button>`).join('')+'</div></div>';
  return h+board()}
 function loadWord(){
  const t=$('#wi').value;sbInput=t;const w=t.split(/[\s,]+/).filter(Boolean).map(Number);
  if(w.some(x=>!Number.isInteger(x)||x===0)||w.length>40){msg='Could not read that word (integers, nonzero, up to 40).';render();return}
  setSand(Math.max(2,...w.map(abs).map(x=>x+1)),w)}
-function setSand(n,w){sandbox=true;goal=null;st={n,w};hist=[];sel=null;moves=0;msg='';hintBtn=null;sbInput=w.join(' ');render()}
+function setSand(n,w){try{history.replaceState(null,'','#'+n+':'+w.join(','))}catch(e){}sandbox=true;goal=null;st={n,w};hist=[];sel=null;moves=0;msg='';hintBtn=null;sbInput=w.join(' ');render()}
 function learnView(){return `<div class="learn panel">
 <h2>What is a braid?</h2><p>Picture <b>n</b> strings hanging side by side. A generator <code>σ<sub>i</sub></code> crosses string i over string i+1; <code>σ<sub>i</sub><sup>-1</sup></code> crosses it under. A <b>word</b> like <code>σ1 σ2<sup>-1</sup> σ1</code> is a braid, read left to right. Join the loose ends around the back (the faint arcs) and you get a knot or a link. Alexander's theorem says <i>every</i> knot arises this way.</p>
 <h3>The moves</h3>
@@ -164,4 +164,5 @@ document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;con
  else if(e.key==='u'||e.key==='z')undo();else if('csbd'.includes(e.key)&&sel!==null){const id={c:'cancel',s:'swap',b:'braid',d:'destab'}[e.key];act(id)}});
 window.__plait={get st(){return st},act,apply,set sel(v){sel=v;render()},startLevel:i=>{startLevel(i);render()},hint,P,get moves(){return moves},isWin};
 startLevel(0);render();
+(function(){const m=/^#(\d+):(-?\d+(?:,-?\d+)*)$/.exec(location.hash);if(m){const w=m[2].split(',').map(Number);const n=+m[1];if(n>=1&&n<=8&&w.length<=40&&w.every(x=>x&&abs(x)<n)){tab='sandbox';document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));setSand(n,w)}}})();
 })();
